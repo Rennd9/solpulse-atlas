@@ -25,8 +25,7 @@ not financial advice.
 
 ## Live demo
 
-<!-- TODO (owner): replace with the deployed URL after GitHub Pages is enabled -->
-**Demo:** _add deployed URL here_
+Live demo: https://rennd9.github.io/solpulse-atlas/
 
 ## Run locally
 

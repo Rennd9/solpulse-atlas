@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolPulse Atlas — Solana Ecosystem Momentum &amp; Liquidity Analytics</title>
+<meta name="description" content="Live momentum map, breadth and liquidity analytics for Solana-ecosystem tokens. CoinGecko market data + read-only Solana network pulse. No wallet connection.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <img src="assets/logo.svg" alt="SolPulse Atlas logo" width="44" height="44">
+  <div>
+    <h1>SolPulse Atlas</h1>
+    <p>Solana ecosystem momentum &amp; liquidity analytics — what is moving, how broad the move is, and where the volume sits.</p>
+  </div>
+  <button id="refresh" type="button">↻ Refresh</button>
+</header>
+
+<main>
+  <section aria-labelledby="kpi-h">
+    <h2 id="kpi-h" class="sr">Ecosystem breadth</h2>
+    <div id="status" role="status" aria-live="polite">Loading live CoinGecko data…</div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h2>Momentum map</h2>
+      <p class="sub">Each bubble is one Solana-ecosystem token. → 7-day change, ↑ 24-hour change, bubble size = 24h volume.
+      Top-right = <strong>Leading</strong>, bottom-right = Cooling, top-left = Rebounding, bottom-left = Lagging. Click a bubble for detail.</p>
+      <div id="map" class="map" role="img" aria-label="Scatter map of 7 day versus 24 hour price change, bubble size by volume"></div>
+      <p class="sub" id="map-note"></p>
+    </article>
+
+    <article class="card">
+      <h2>Solana network pulse <span class="tag">read-only RPC</span></h2>
+      <p class="sub">Live chain activity from Solana mainnet JSON-RPC — context for whether market moves come with real network usage. No wallet is connected and nothing is signed.</p>
+      <div id="network">Loading network data…</div>
+      <h3>How to read this page</h3>
+      <ul class="read">
+        <li><strong>Breadth</strong> — share of tracked tokens green in 24h. A rally with low breadth is carried by a few names.</li>
+        <li><strong>Turnover</strong> — 24h volume ÷ market cap. High turnover = liquid, actively traded; near zero = hard to exit.</li>
+        <li><strong>Momentum score</strong> — transparent 0–100 blend (see methodology). Every point is itemised per token.</li>
+        <li><strong>Top-5 volume share</strong> — how concentrated trading is in the five busiest tokens.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="card">
+    <div class="table-head">
+      <h2>Token table</h2>
+      <label>Search <input id="q" type="search" placeholder="name or symbol" autocomplete="off"></label>
+      <label class="check"><input id="hide-stable" type="checkbox" checked> Hide stablecoins</label>
+      <label>Sort
+        <select id="sort">
+          <option value="momentum">Momentum score</option>
+          <option value="volume">24h volume</option>
+          <option value="change24h">24h change</option>
+          <option value="change7d">7d change</option>
+          <option value="turnover">Turnover</option>
+          <option value="mcap">Market cap</option>
+        </select>
+      </label>
+      <button id="csv" type="button">⬇ Export CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table id="tokens">
+        <thead><tr>
+          <th>Token</th><th>Price</th><th>1h</th><th>24h</th><th>7d</th><th>Market cap</th>
+          <th>Volume 24h</th><th>Turnover</th><th>Volatility σ/h</th><th>Quadrant</th><th>Momentum</th>
+        </tr></thead>
+        <tbody><tr><td colspan="11">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="sub" id="table-note"></p>
+  </section>
+
+  <section class="card" id="detail" hidden aria-live="polite"></section>
+
+  <section class="card">
+    <h2>Methodology &amp; honesty rules</h2>
+    <ul class="read">
+      <li><strong>Universe:</strong> top 100 tokens by 24h volume in CoinGecko's <em>solana-ecosystem</em> category, fetched live. Stablecoins are hidden by default (toggle above) because they flatten every momentum signal.</li>
+      <li><strong>Momentum score (0–100):</strong> 1h trend 15 + 24h trend 30 + 7d trend 30 + liquidity turnover (log scale) 15 + stability from 7d sparkline volatility 10. It is a descriptive blend of observed data, <em>not</em> a buy signal or financial advice.</li>
+      <li><strong>Volatility:</strong> standard deviation of hourly log returns from CoinGecko's 7-day sparkline.</li>
+      <li><strong>Missing data stays missing:</strong> if CoinGecko or the Solana RPC rate-limits or fails, the affected panel shows the error and “unavailable” — numbers are never invented or carried over silently. The load timestamp is always shown.</li>
+      <li><strong>Read-only:</strong> no wallet connection, no signing, no seed phrase is ever requested.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Market data by <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a> · Network data: Solana mainnet JSON-RPC (read-only) · SolPulse Atlas is analytics, not financial advice.</p>
+</footer>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
